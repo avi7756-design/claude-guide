@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מדריך מקיף לשליטה ב-Claude</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">✦</div>
+        <div>
+          <div class="logo-title">מדריך Claude</div>
+          <div class="logo-sub">מפרומפטים בסיסיים לשימוש מתקדם</div>
+        </div>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="תפריט">☰</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+      <ul class="nav-list">
+        <li><a href="#part-a" class="nav-link active" data-section="part-a">📊 חלק א' — אדריכלות פרומפט</a></li>
+        <li><a href="#part-b" class="nav-link" data-section="part-b">🧠 חלק ב' — 7 טכניקות מתקדמות</a></li>
+        <li><a href="#part-c" class="nav-link" data-section="part-c">💼 חלק ג' — שימושים מעשיים</a></li>
+        <li><a href="#part-d" class="nav-link" data-section="part-d">🎓 חלק ד' — מסלול 30 יום</a></li>
+        <li><a href="#comparison" class="nav-link" data-section="comparison">📈 טבלת השוואה</a></li>
+        <li><a href="#resources" class="nav-link" data-section="resources">🧰 כלים ומשאבים</a></li>
+      </ul>
+      <div class="sidebar-progress">
+        <div class="progress-label">התקדמות ב-30 יום</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" id="globalProgress"></div></div>
+        <div class="progress-text" id="progressText">0 / 30 ימים</div>
+      </div>
+    </nav>
+
+    <!-- Main content -->
+    <main class="main">
+
+      <!-- ======== PART A ======== -->
+      <section id="part-a" class="section">
+        <div class="section-header">
+          <span class="section-badge">חלק א'</span>
+          <h2 class="section-title">אדריכלות פרומפט מושלם ב-Claude</h2>
+          <p class="section-desc">מבנה 4 שכבות שהופך כל פרומפט לכלי מקצועי</p>
+        </div>
+
+        <!-- 4-Layer visual -->
+        <div class="layers-container">
+          <div class="layer layer-1">
+            <div class="layer-num">שכבה 1</div>
+            <div class="layer-name">ROLE <span class="layer-heb">— תפקיד</span></div>
+            <div class="layer-example">"אתה אנליסט פיננסי מומחה עם 20 שנות ניסיון"</div>
+          </div>
+          <div class="layer-arrow">↓</div>
+          <div class="layer layer-2">
+            <div class="layer-num">שכבה 2</div>
+            <div class="layer-name">CONTEXT <span class="layer-heb">— הקשר</span></div>
+            <div class="layer-example">"אני משקיע פרטי, מנהל תיק ב-IBKR | סיכון: בינוני | אופק: 3-5 שנים"</div>
+          </div>
+          <div class="layer-arrow">↓</div>
+          <div class="layer layer-3">
+            <div class="layer-num">שכבה 3</div>
+            <div class="layer-name">TASK <span class="layer-heb">— משימה</span></div>
+            <div class="layer-example">"נתח את הדוח הרבעוני של NVDA — רווח תפעולי, תזרים, חוב"</div>
+          </div>
+          <div class="layer-arrow">↓</div>
+          <div class="layer layer-4">
+            <div class="layer-num">שכבה 4</div>
+            <div class="layer-name">FORMAT <span class="layer-heb">— פורמט</span></div>
+            <div class="layer-example">"הצג כטבלה: מדד | ערך נוכחי | השוואה לרבעון קודם"</div>
+          </div>
+        </div>
+
+        <!-- Golden formula -->
+        <div class="gold-box">
+          <div class="gold-label">🔑 נוסחת הזהב</div>
+          <div class="gold-formula">ROLE + CONTEXT + TASK + FORMAT + EXAMPLES = <strong>תוצאה מושלמת</strong></div>
+        </div>
+
+        <!-- Interactive Prompt Builder -->
+        <div class="builder-card">
+          <div class="builder-header">
+            <span class="builder-icon">⚡</span>
+            <h3>בנה פרומפט אינטראקטיבית</h3>
+          </div>
+          <div class="builder-form">
+            <div class="form-row">
+              <label>תפקיד (Role)</label>
+              <input type="text" id="b-role" placeholder="לדוגמה: אתה אנליסט פיננסי מומחה" class="form-input">
+            </div>
+            <div class="form-row">
+              <label>הקשר (Context)</label>
+              <textarea id="b-context" placeholder="לדוגמה: אני משקיע פרטי עם תיק של $100K" class="form-input" rows="2"></textarea>
+            </div>
+            <div class="form-row">
+              <label>משימה (Task)</label>
+              <textarea id="b-task" placeholder="לדוגמה: נתח את מניית AAPL לפני הדוח הרבעוני" class="form-input" rows="2"></textarea>
+            </div>
+            <div class="form-row">
+              <label>פורמט (Format)</label>
+              <input type="text" id="b-format" placeholder="לדוגמה: טבלה עם 3 עמודות: מדד / ערך / המלצה" class="form-input">
+            </div>
+            <button class="btn-build" id="buildBtn">✨ צור פרומפט</button>
+          </div>
+          <div class="builder-output" id="builderOutput" style="display:none">
+            <div class="output-label">הפרומפט שלך:</div>
+            <pre class="output-code" id="outputCode"></pre>
+            <button class="btn-copy" id="copyBuilt">📋 העתק</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== PART B ======== -->
+      <section id="part-b" class="section">
+        <div class="section-header">
+          <span class="section-badge">חלק ב'</span>
+          <h2 class="section-title">7 טכניקות פרומפטינג מתקדמות</h2>
+          <p class="section-desc">לחץ על כל כרטיס לדוגמה מלאה עם לחצן העתקה</p>
+        </div>
+
+        <div class="techniques-grid">
+          <!-- Tech 1 -->
+          <div class="tech-card" data-tech="cot">
+            <div class="tech-header">
+              <span class="tech-num">1️⃣</span>
+              <div>
+                <div class="tech-name">Chain of Thought</div>
+                <div class="tech-sub">חשיבה צעד-אחר-צעד</div>
+              </div>
+            </div>
+            <p class="tech-desc">מבקש מ-Claude לחשוב בשלבים — מגדיל דיוק ב-40%+</p>
+            <button class="tech-expand">📖 ראה דוגמה</button>
+            <div class="tech-example" style="display:none">
+              <div class="example-tabs">
+                <button class="tab-btn active" data-tab="before">לפני ❌</button>
+                <button class="tab-btn" data-tab="after">אחרי ✅</button>
+              </div>
+              <div class="tab-content active" data-content="before">
+                <pre class="code-block">"האם כדאי לי לקנות מניות של TSLA?"</pre>
+              </div>
+              <div class="tab-content" data-content="after">
+                <pre class="code-block">"נתח את TSLA לפי השלבים הבאים:
+1. בחן את הדוחות הכספיים האחרונים (רווח, חוב, תזרים)
+2. השווה ליתר ענף הרכב (RIVN, F, GM)
+3. זהה סיכונים ספציפיים (רגולציה, תחרות, ריכוזיות)
+4. הערך את יחס P/E לעומת ממוצע התעשייה
+5. סכם בהמלצה ברורה: קנייה/המתנה/מכירה"</pre>
+                <button class="btn-copy-small">📋 העתק</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech 2 -->
+          <div class="tech-card" data-tech="fewshot">
+            <div class="tech-header">
+              <span class="tech-num">2️⃣</span>
+              <div>
+                <div class="tech-name">Few-Shot Learning</div>
+                <div class="tech-sub">למידה מדוגמאות</div>
+              </div>
+            </div>
+            <p class="tech-desc">נותן ל-Claude 2-3 דוגמאות → הוא לומד את הפורמט שלך</p>
+            <button class="tech-expand">📖 ראה דוגמה</button>
+            <div class="tech-example" style="display:none">
+              <pre class="code-block">&lt;examples&gt;
+  &lt;example&gt;
+    &lt;input&gt;AAPL, Q1 2025, EPS $2.18, Beat&lt;/input&gt;
+    &lt;output&gt;
+    ✅ תוצאה: עלתה על התחזיות ב-8%
+    📊 נתון בולט: מכירות iPhone צמחו 12% YoY
+    ⚠️ סיכון: תלות בשוק סין (23% מההכנסות)
+    🎯 המלצה: HOLD עם Stop Loss ב-$165
+    &lt;/output&gt;
+  &lt;/example&gt;
+&lt;/examples&gt;
+
+עכשיו נתח: NVDA, Q3 2025, EPS $6.12, Beat</pre>
+              <button class="btn-copy-small">📋 העתק</button>
+            </div>
+          </div>
+
+          <!-- Tech 3 -->
+          <div class="tech-card" data-tech="xml">
+            <div class="tech-header">
+              <span class="tech-num">3️⃣</span>
+              <div>
+                <div class="tech-name">XML Tags</div>
+                <div class="tech-sub">הפרדת נתונים מהוראות</div>
+              </div>
+            </div>
+            <p class="tech-desc">מפריד בין &lt;instructions&gt; ל-&lt;data&gt; — Claude לא מתבלבל</p>
+            <button class="tech-expand">📖 ראה דוגמה</button>
+            <div class="tech-example" style="display:none">
+              <pre class="code-block">&lt;instructions&gt;
+נתח את המניות ודרג לפי פוטנציאל (1-5)
+התמקד: P/E, חוב, צמיחת הכנסות
+&lt;/instructions&gt;
+
+&lt;data&gt;
+NVDA: P/E 45, Debt/Equity 0.3, Revenue Growth 78%
+INTC: P/E 12, Debt/Equity 0.5, Revenue Growth -8%
+AMD:  P/E 38, Debt/Equity 0.04, Revenue Growth 18%
+&lt;/data&gt;
+
+&lt;format&gt;
+| מניה | דירוג | נימוק בשורה אחת |
+&lt;/format&gt;</pre>
+              <button class="btn-copy-small">📋 העתק</button>
+            </div>
+          </div>
+
+          <!-- Tech 4 -->
+          <div class="tech-card" data-tech="chain">
+            <div class="tech-header">
+              <span class="tech-num">4️⃣</span>
+              <div>
+                <div class="tech-name">Prompt Chaining</div>
+                <div class="tech-sub">שרשור משימות</div>
+              </div>
+            </div>
+            <p class="tech-desc">שבור משימה מורכבת ל-3 פרומפטים קטנים — תוצאה עמוקה יותר</p>
+            <button class="tech-expand">📖 ראה דוגמה</button>
+            <div class="tech-example" style="display:none">
+              <div class="chain-flow">
+                <div class="chain-step">
+                  <div class="chain-num">1</div>
+                  <div class="chain-text">"סכם את הנתונים הכספיים העיקריים מהדוח"</div>
+                </div>
+                <div class="chain-arrow">↓ שמור תשובה</div>
+                <div class="chain-step">
+                  <div class="chain-num">2</div>
+                  <div class="chain-text">"בהתבסס על: [תשובה 1] — זהה 3 סיכונים עיקריים"</div>
+                </div>
+                <div class="chain-arrow">↓ שמור תשובה</div>
+                <div class="chain-step">
+                  <div class="chain-num">3</div>
+                  <div class="chain-text">"בהינתן הנתונים והסיכונים — קנייה/מכירה/המתנה?"</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech 5 -->
+          <div class="tech-card" data-tech="const">
+            <div class="tech-header">
+              <span class="tech-num">5️⃣</span>
+              <div>
+                <div class="tech-name">Constitutional AI</div>
+                <div class="tech-sub">הגדרת כללים והגבלות</div>
+              </div>
+            </div>
+            <p class="tech-desc">מגדיר גבולות ברורים — Claude לא יחצה אותם לעולם</p>
+            <button class="tech-expand">📖 ראה דוגמה</button>
+            <div class="tech-example" style="display:none">
+              <pre class="code-block">&lt;constraints&gt;
+1. אל תמליץ על מניה עם P/E מעל 60
+2. אל תמליץ על חברה עם Debt/Equity מעל 1.5
+3. תמיד הזכר את רמת הסיכון (נמוכה/בינונית/גבוהה)
+4. אל תציע אסטרטגיות אופציות מורכבות ללא הסבר
+5. תמיד כלול דיסקליימר: "זו לא המלצה פיננסית"
+&lt;/constraints&gt;
+
+&lt;task&gt;המלץ לי על 3 מניות טק לטווח בינוני&lt;/task&gt;</pre>
+              <button class="btn-copy-small">📋 העתק</button>
+            </div>
+          </div>
+
+          <!-- Tech 6 -->
+          <div class="tech-card" data-tech="role">
+            <div class="tech-header">
+              <span class="tech-num">6️⃣</span>
+              <div>
+                <div class="tech-name">Role Prompting</div>
+                <div class="tech-sub">הגדרת דמות מקצועית</div>
+              </div>
+            </div>
+            <p class="tech-desc">3 תפקידים שונים = 3 זוויות ניתוח שונות לחלוטין</p>
+            <button class="tech-expand">📖 ראה דוגמה</button>
+            <div class="tech-example" style="display:none">
+              <div class="roles-grid">
+                <div class="role-item role-conservative">
+                  <div class="role-title">🎯 שמרן</div>
+                  <pre>"אתה CFO של קרן פנסיה. גישתך שמרנית ביותר. מעדיף דיבידנדים יציבים על צמיחה אגרסיבית."</pre>
+                  <button class="btn-copy-small">📋 העתק</button>
+                </div>
+                <div class="role-item role-aggressive">
+                  <div class="role-title">🚀 אגרסיבי</div>
+                  <pre>"אתה מנהל קרן hedge fund עם אסטרטגיית momentum. מחפש תנודתיות ומזדמנויות טווח קצר."</pre>
+                  <button class="btn-copy-small">📋 העתק</button>
+                </div>
+                <div class="role-item role-longterm">
+                  <div class="role-title">📚 ארוך טווח</div>
+                  <pre>"אתה יועץ השקעות המתמחה בפנסיה. אופק: 20-30 שנה. גישה: value investing."</pre>
+                  <button class="btn-copy-small">📋 העתק</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech 7 -->
+          <div class="tech-card" data-tech="multi">
+            <div class="tech-header">
+              <span class="tech-num">7️⃣</span>
+              <div>
+                <div class="tech-name">Multimodal Prompting</div>
+                <div class="tech-sub">תמונות + טקסט</div>
+              </div>
+            </div>
+            <p class="tech-desc">העלה גרף מ-TradingView וקבל ניתוח טכני מלא</p>
+            <button class="tech-expand">📖 ראה דוגמה</button>
+            <div class="tech-example" style="display:none">
+              <pre class="code-block">[העלה צילום מסך של גרף המניה מ-TradingView]
+
+"נתח את הגרף הזה:
+1. זהה את רמות התמיכה וההתנגדות העיקריות
+2. האם יש דפוס טכני מזוהה? (H&S, Triangle, וכו')
+3. מה המומנטום הנוכחי לפי Moving Averages?
+4. מה נקודת הכניסה והסטופ לוס המומלצות?"</pre>
+              <button class="btn-copy-small">📋 העתק</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== PART C ======== -->
+      <section id="part-c" class="section">
+        <div class="section-header">
+          <span class="section-badge">חלק ג'</span>
+          <h2 class="section-title">5 שימושים מעשיים למשקיעים ב-IBKR</h2>
+          <p class="section-desc">תבניות מוכנות לשימוש — העתק, מלא, שלח</p>
+        </div>
+
+        <div class="use-cases">
+          <!-- Use case 1 -->
+          <div class="use-card">
+            <div class="use-header">
+              <span class="use-icon">📊</span>
+              <div>
+                <div class="use-title">שימוש 1: ניתוח דוח פלקס (Flex Query)</div>
+                <div class="use-sub">ייבא CSV מ-IBKR וקבל ניתוח מיידי</div>
+              </div>
+              <button class="use-toggle">펼치기 ▼</button>
+            </div>
+            <div class="use-content" style="display:none">
+              <pre class="code-block template">&lt;role&gt;אתה אנליסט תיקים מקצועי&lt;/role&gt;
+&lt;task&gt;
+נתח את דוח הפלקס המצורף מ-IBKR והצג:
+1. התפלגות נכסים (מניות/אג"ח/מזומן) בעמודת pie chart טקסטואלית
+2. 5 המניות הגדולות ושקלן בתיק
+3. ריכוזיות: האם יש חשיפה מוגזמת לענף/מניה אחת?
+4. מניות בהפסד >10% — רשימה והמלצות
+&lt;/task&gt;
+&lt;data&gt;
+[הדבק את תוכן קובץ ה-CSV או את הטבלה]
+&lt;/data&gt;
+&lt;output_format&gt;
+סעיף 1: התפלגות נכסים [ASCII chart]
+סעיף 2: Top 5 Holdings | מניה | ערך | % מהתיק |
+סעיף 3: ניתוח ריכוזיות [טקסט חופשי]
+סעיף 4: מניות בהפסד | מניה | הפסד % | המלצה |
+&lt;/output_format&gt;</pre>
+              <button class="btn-copy">📋 העתק תבנית</button>
+            </div>
+          </div>
+
+          <!-- Use case 2 -->
+          <div class="use-card">
+            <div class="use-header">
+              <span class="use-icon">💰</span>
+              <div>
+                <div class="use-title">שימוש 2: מעקב אוטומטי אחרי דיבידנדים</div>
+                <div class="use-sub">טבלה שנתית עם תאריכי חלוקה וסכומים</div>
+              </div>
+              <button class="use-toggle">펼치기 ▼</button>
+            </div>
+            <div class="use-content" style="display:none">
+              <pre class="code-block template">&lt;instructions&gt;
+צור טבלת מעקב דיבידנדים רבעונית עבור 2026
+&lt;/instructions&gt;
+&lt;holdings&gt;
+AAPL (500 מניות)
+MSFT (200 מניות)
+JNJ (150 מניות)
+KO (300 מניות)
+&lt;/holdings&gt;
+&lt;requirements&gt;
+- חפש את תאריכי הדיבידנד האחרונים והבאים
+- חשב סכום משוער לרבעון
+- הוסף עמודה: Dividend Yield
+- סכם סך כל הדיבידנדים לשנה
+&lt;/requirements&gt;
+&lt;format&gt;
+| מניה | תאריך Ex-Div | דיבידנד למניה | סה"כ ($) | Yield |
+&lt;/format&gt;</pre>
+              <button class="btn-copy">📋 העתק תבנית</button>
+            </div>
+          </div>
+
+          <!-- Use case 3 -->
+          <div class="use-card">
+            <div class="use-header">
+              <span class="use-icon">📉</span>
+              <div>
+                <div class="use-title">שימוש 3: השוואת אסטרטגיות אופציות</div>
+                <div class="use-sub">Covered Call vs Protective Put — ניתוח מלא</div>
+              </div>
+              <button class="use-toggle">펼치기 ▼</button>
+            </div>
+            <div class="use-content" style="display:none">
+              <pre class="code-block template">&lt;scenario&gt;
+יש לי 100 מניות של NVDA במחיר ממוצע $450
+המניה נסחרת היום ב-$520
+אני שוקל 2 אסטרטגיות:
+A. מכירת Covered Call ב-Strike $550, 30 ימים, פרמיה $8
+B. קניית Protective Put ב-Strike $490, 60 ימים, פרמיה $12
+&lt;/scenario&gt;
+&lt;task&gt;
+השווה את שתי האסטרטגיות:
+1. תשואה מקסימלית וסיכון מקסימלי בכל אחת
+2. נקודת האיזון
+3. תרחישי רווח/הפסד ל-3 מחירי יעד: $480, $520, $570
+4. לאיזו אסטרטגיה היית הולך ולמה?
+&lt;/task&gt;
+&lt;format&gt;טבלת השוואה + המלצה מנומקת&lt;/format&gt;</pre>
+              <button class="btn-copy">📋 העתק תבנית</button>
+            </div>
+          </div>
+
+          <!-- Use case 4 -->
+          <div class="use-card">
+            <div class="use-header">
+              <span class="use-icon">📰</span>
+              <div>
+                <div class="use-title">שימוש 4: סריקת חדשות + השפעה על פוזיציות</div>
+                <div class="use-sub">הכנס כותרות ← קבל השפעה על התיק שלך</div>
+              </div>
+              <button class="use-toggle">펼치기 ▼</button>
+            </div>
+            <div class="use-content" style="display:none">
+              <pre class="code-block template">&lt;context&gt;
+התיק שלי כולל: NVDA, MSFT, GOOGL, TSLA, AAPL
+&lt;/context&gt;
+&lt;news&gt;
+[הדבק 3-5 כותרות חדשות מהשבוע האחרון]
+&lt;/news&gt;
+&lt;task&gt;
+1. סכם את החדשות המשמעותיות
+2. זהה אילו מהן משפיעות ישירות על המניות שלי
+3. דרג את ההשפעה: חיובי/שלילי/נייטרלי
+4. האם יש צורך בפעולה? (קנייה/מכירה/המתנה)
+&lt;/task&gt;
+&lt;output&gt;
+| חדשה | מניה מושפעת | השפעה | פעולה מומלצת |
+&lt;/output&gt;</pre>
+              <button class="btn-copy">📋 העתק תבנית</button>
+            </div>
+          </div>
+
+          <!-- Use case 5 -->
+          <div class="use-card">
+            <div class="use-header">
+              <span class="use-icon">👁️</span>
+              <div>
+                <div class="use-title">שימוש 5: בניית Watchlist חכמה</div>
+                <div class="use-sub">מלא פרופיל ← קבל 10 מניות מותאמות אישית</div>
+              </div>
+              <button class="use-toggle">펼치기 ▼</button>
+            </div>
+            <div class="use-content" style="display:none">
+              <pre class="code-block template">&lt;profile&gt;
+משקיע value, אופק 2-3 שנים, תיקצוב: $10,000
+מעדיף: דיבידנדים, P/E &lt; 25, צמיחה יציבה
+מגזרים מועדפים: Healthcare, Tech, Consumer Staples
+&lt;/profile&gt;
+&lt;task&gt;
+בנה Watchlist של 10 מניות שמתאימות לפרופיל שלי:
+- כלול רציונל קצר לכל מניה
+- הצג מדדי ערך עיקריים (P/E, Dividend Yield, Market Cap)
+- דרג לפי "אטרקטיביות" (1-5 כוכבים)
+&lt;/task&gt;
+&lt;format&gt;
+| # | מניה | P/E | Div% | Cap | רציונל | ⭐ |
+&lt;/format&gt;</pre>
+              <button class="btn-copy">📋 העתק תבנית</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======== PART D ======== -->
+      <section id="part-d" class="section">
+        <div class="section-header">
+          <span class="section-badge">חלק ד'</span>
+          <h2 class="section-title">מסלול למידה 30 יום</h2>
+          <p class="section-desc">סמן כל יום/תרגיל שסיימת — ההתקדמות נשמרת</p>
+        </div>
+
+        <div class="weeks-container">
+          <!-- Week 1 -->
+          <div class="week-block">
+            <div class="week-header week1-color">
+              <span>📅 שבוע 1</span>
+              <span>יסודות (Foundations)</span>
+            </div>
+            <div class="days-grid">
+              <div class="day-card" data-day="1">
+                <div class="day-num">ימים 1-2</div>
+                <div class="day-title">מבנה פרומפט בסיסי</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="1-1"> כתוב 5 פרומפטים עם Role+Task+Format</label></li>
+                  <li><label><input type="checkbox" data-task="1-2"> השווה תוצאות לפני/אחרי מבנה</label></li>
+                  <li><label><input type="checkbox" data-task="1-3"> זהה איזה מבנה הניב תוצאה טובה</label></li>
+                </ul>
+              </div>
+              <div class="day-card" data-day="2">
+                <div class="day-num">ימים 3-4</div>
+                <div class="day-title">Chain of Thought</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="2-1"> בקש מ-Claude לנתח מניה ב-5 שלבים</label></li>
+                  <li><label><input type="checkbox" data-task="2-2"> השווה לתשובה בלי CoT</label></li>
+                  <li><label><input type="checkbox" data-task="2-3"> האם החשיבה השלבית שיפרה את האיכות?</label></li>
+                </ul>
+              </div>
+              <div class="day-card" data-day="3">
+                <div class="day-num">ימים 5-7</div>
+                <div class="day-title">XML Tags + פרויקט</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="3-1"> העלה דוח פלקס ונתח עם &lt;data&gt; tags</label></li>
+                  <li><label><input type="checkbox" data-task="3-2"> נסה ללא tags וראה את ההבדל</label></li>
+                  <li><label><input type="checkbox" data-task="3-3"> פרויקט: ניתוח תיק מלא עם XML</label></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 2 -->
+          <div class="week-block">
+            <div class="week-header week2-color">
+              <span>📅 שבוע 2</span>
+              <span>טכניקות מתקדמות</span>
+            </div>
+            <div class="days-grid">
+              <div class="day-card" data-day="4">
+                <div class="day-num">ימים 8-9</div>
+                <div class="day-title">Few-Shot Learning</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="4-1"> בנה ספריית דוגמאות (3-5) לניתוח מניות</label></li>
+                  <li><label><input type="checkbox" data-task="4-2"> שלח מניה חדשה ובדוק עקביות</label></li>
+                  <li><label><input type="checkbox" data-task="4-3"> האם Claude עקב אחרי הפורמט?</label></li>
+                </ul>
+              </div>
+              <div class="day-card" data-day="5">
+                <div class="day-num">ימים 10-11</div>
+                <div class="day-title">Prompt Chaining</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="5-1"> בנה שרשרת בת 3 פרומפטים לניתוח מגזר</label></li>
+                  <li><label><input type="checkbox" data-task="5-2"> אחסן כל תשובה והזן את הבאה</label></li>
+                  <li><label><input type="checkbox" data-task="5-3"> פרויקט: "מנתח מגזר" Tech vs Healthcare</label></li>
+                </ul>
+              </div>
+              <div class="day-card" data-day="6">
+                <div class="day-num">ימים 12-14</div>
+                <div class="day-title">Constitutional AI + Role</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="6-1"> הגדר 5 כללים לעוזר המסחר שלך</label></li>
+                  <li><label><input type="checkbox" data-task="6-2"> נסה 3 תפקידים שונים (שמרן/אגרסיבי/value)</label></li>
+                  <li><label><input type="checkbox" data-task="6-3"> פרויקט: צור "פרסונה" קבועה למסחר</label></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 3 -->
+          <div class="week-block">
+            <div class="week-header week3-color">
+              <span>📅 שבוע 3</span>
+              <span>שילוב מעשי</span>
+            </div>
+            <div class="days-grid">
+              <div class="day-card" data-day="7">
+                <div class="day-num">ימים 15-17</div>
+                <div class="day-title">אוטומציה עם Claude</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="7-1"> בנה תבנית פרומפט לדוח שבועי</label></li>
+                  <li><label><input type="checkbox" data-task="7-2"> העלה CSV מ-IBKR וקבל אנליזה אוטומטית</label></li>
+                  <li><label><input type="checkbox" data-task="7-3"> פרויקט: "סיכום תיק שבועי" — כל יום ראשון</label></li>
+                </ul>
+              </div>
+              <div class="day-card" data-day="8">
+                <div class="day-num">ימים 18-20</div>
+                <div class="day-title">Multimodal (תמונות)</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="8-1"> העלה גרף טכני וקבל ניתוח</label></li>
+                  <li><label><input type="checkbox" data-task="8-2"> העלה צילום מסך מ-IBKR וחלץ נתונים</label></li>
+                  <li><label><input type="checkbox" data-task="8-3"> פרויקט: תמונה → המלצת מסחר</label></li>
+                </ul>
+              </div>
+              <div class="day-card" data-day="9">
+                <div class="day-num">יום 21</div>
+                <div class="day-title">סיכום ביניים</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="9-1"> בנה "ספר פרומפטים" — 20 פרומפטים מובחרים</label></li>
+                  <li><label><input type="checkbox" data-task="9-2"> הפעל כל אחד על דאטה אמיתי והערך תוצאות</label></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Week 4 -->
+          <div class="week-block">
+            <div class="week-header week4-color">
+              <span>📅 שבוע 4</span>
+              <span>מיומנויות מתקדמות</span>
+            </div>
+            <div class="days-grid">
+              <div class="day-card" data-day="10">
+                <div class="day-num">ימים 22-24</div>
+                <div class="day-title">אופטימיזציה של פרומפטים</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="10-1"> קח פרומפט ישן ושפר אותו פי 2</label></li>
+                  <li><label><input type="checkbox" data-task="10-2"> בדוק "token efficiency" — קצר = טוב יותר</label></li>
+                  <li><label><input type="checkbox" data-task="10-3"> השווה מהירות ועלות</label></li>
+                </ul>
+              </div>
+              <div class="day-card" data-day="11">
+                <div class="day-num">ימים 25-27</div>
+                <div class="day-title">מבוא לפיין-טיונינג</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="11-1"> הבן מתי כדאי לעבור לפיין-טיונינג</label></li>
+                  <li><label><input type="checkbox" data-task="11-2"> הכן 10 זוגות prompt-completion</label></li>
+                  <li><label><input type="checkbox" data-task="11-3"> קרא: AWS guide to fine-tuning Claude Haiku</label></li>
+                </ul>
+              </div>
+              <div class="day-card final-project" data-day="12">
+                <div class="day-num">ימים 28-30</div>
+                <div class="day-title">🏆 פרויקט גמר</div>
+                <ul class="day-tasks">
+                  <li><label><input type="checkbox" data-task="12-1"> ייבוא CSV מ-IBKR</label></li>
+                  <li><label><input type="checkbox" data-task="12-2"> ניתוח עם 3 תפקידים שונים</label></li>
+                  <li><label><input type="checkbox" data-task="12-3"> Prompt chaining לדוח מלא</label></li>
+                  <li><label><input type="checkbox" data-task="12-4"> פלט בפורמט PDF/Markdown</label></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reset-row">
+          <button class="btn-reset" id="resetProgress">🔄 אפס התקדמות</button>
+        </div>
+      </section>
+
+      <!-- ======== COMPARISON ======== -->
+      <section id="comparison" class="section">
+        <div class="section-header">
+          <span class="section-badge">השוואה</span>
+          <h2 class="section-title">מתי להשתמש בכל טכניקה</h2>
+          <p class="section-desc">המדריך המהיר לבחירת הכלי הנכון</p>
+        </div>
+        <div class="table-wrap">
+          <table class="comp-table">
+            <thead>
+              <tr>
+                <th>מצב / משימה</th>
+                <th>הטכניקה המומלצת</th>
+                <th>למה?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ניתוח מניה בודדת</td>
+                <td><span class="tag tag-blue">Chain of Thought</span></td>
+                <td>צריך חשיבה לוגית שלבית</td>
+              </tr>
+              <tr>
+                <td>עיבוד דוח IBKR</td>
+                <td><span class="tag tag-green">XML Tags</span></td>
+                <td>הפרדת נתונים מהוראות</td>
+              </tr>
+              <tr>
+                <td>פורמט קבוע (דיבידנדים)</td>
+                <td><span class="tag tag-purple">Few-Shot Learning</span></td>
+                <td>Claude ילמד את המבנה</td>
+              </tr>
+              <tr>
+                <td>משימה מורכבת (מגזר שלם)</td>
+                <td><span class="tag tag-orange">Prompt Chaining</span></td>
+                <td>פירוק לתת-משימות</td>
+              </tr>
+              <tr>
+                <td>הגדרת מגבלות סיכון</td>
+                <td><span class="tag tag-red">Constitutional AI</span></td>
+                <td>כללים ברורים</td>
+              </tr>
+              <tr>
+                <td>שינוי גישת ניתוח</td>
+                <td><span class="tag tag-teal">Role Prompting</span></td>
+                <td>שינוי פרספקטיבה</td>
+              </tr>
+              <tr>
+                <td>ניתוח גרפים</td>
+                <td><span class="tag tag-pink">Multimodal</span></td>
+                <td>Claude מזהה תרשימים</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======== RESOURCES ======== -->
+      <section id="resources" class="section">
+        <div class="section-header">
+          <span class="section-badge">משאבים</span>
+          <h2 class="section-title">כלים ומשאבים מומלצים</h2>
+          <p class="section-desc">הלינקים הכי שימושיים ללמידת Claude</p>
+        </div>
+
+        <div class="resources-grid">
+          <div class="resource-card">
+            <div class="resource-icon">🎓</div>
+            <div class="resource-title">Anthropic Interactive Tutorial</div>
+            <div class="resource-desc">קורס רשמי עם 9 פרקים + תרגילים מעשיים</div>
+            <div class="resource-note">github.com/anthropics/prompt-eng-interactive-tutorial</div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">⚡</div>
+            <div class="resource-title">Claude API Playground</div>
+            <div class="resource-desc">נסה פרומפטים בזמן אמת, ראה token count ועלות</div>
+            <div class="resource-note">console.anthropic.com</div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">🇮🇱</div>
+            <div class="resource-title">Let's AI — מדריך בעברית</div>
+            <div class="resource-desc">מדריך מקיף לשימוש מתקדם ב-Claude בעברית</div>
+            <div class="resource-note">letsai.co.il/maximizing-claude-ai/</div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">💬</div>
+            <div class="resource-title">Reddit: r/ClaudeAI</div>
+            <div class="resource-desc">קהילה עם 180K+ חברים, טיפים יומיים</div>
+            <div class="resource-note">reddit.com/r/ClaudeAI</div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">🤖</div>
+            <div class="resource-title">Reddit: r/LocalLLaMA</div>
+            <div class="resource-desc">לפיין-טיונינג ומודלים פתוחים</div>
+            <div class="resource-note">reddit.com/r/LocalLLaMA</div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-icon">🔵</div>
+            <div class="resource-title">Anthropic Discord</div>
+            <div class="resource-desc">תמיכה רשמית מהצוות</div>
+            <div class="resource-note">discord.gg/anthropic</div>
+          </div>
+        </div>
+
+        <!-- Prompt Library structure -->
+        <div class="library-box">
+          <div class="library-title">📁 מבנה ספריית הפרומפטים המומלצת</div>
+          <div class="library-files">
+            <div class="file-item">📄 stock_analysis.md <span class="file-desc">— ניתוח מניה בודדת</span></div>
+            <div class="file-item">📄 portfolio_review.md <span class="file-desc">— סקירת תיק שבועית</span></div>
+            <div class="file-item">📄 dividend_tracker.md <span class="file-desc">— מעקב דיבידנדים</span></div>
+            <div class="file-item">📄 options_strategy.md <span class="file-desc">— השוואת אסטרטגיות</span></div>
+            <div class="file-item">📄 news_scanner.md <span class="file-desc">— סריקת חדשות + השפעה</span></div>
+            <div class="file-item">📄 watchlist_builder.md <span class="file-desc">— בניית רשימת מעקב</span></div>
+            <div class="file-item">📄 risk_analysis.md <span class="file-desc">— ניתוח סיכונים</span></div>
+            <div class="file-item">📄 tax_optimizer.md <span class="file-desc">— ייעוץ מס (כיוון כללי)</span></div>
+          </div>
+        </div>
+
+        <!-- First steps -->
+        <div class="steps-box">
+          <div class="steps-title">🎯 5 הצעדים הראשונים שלך</div>
+          <div class="steps-list">
+            <div class="step-item">
+              <div class="step-circle">1</div>
+              <div class="step-content">
+                <div class="step-time">5 דקות</div>
+                <div>פתח קובץ ושמור את "תבנית הפרומפט המושלמת" מחלק א'</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-circle">2</div>
+              <div class="step-content">
+                <div class="step-time">15 דקות</div>
+                <div>כנס לקורס האינטראקטיבי של Anthropic ועבור פרק 1</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-circle">3</div>
+              <div class="step-content">
+                <div class="step-time">20 דקות</div>
+                <div>קח דוח פלקס אחד מ-IBKR וניתח אותו עם פרומפט מובנה (XML tags)</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-circle">4</div>
+              <div class="step-content">
+                <div class="step-time">30 דקות</div>
+                <div>בחר 3 מניות מהתיק שלך ונתח עם Chain of Thought — שמור תוצאות</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-circle">5</div>
+              <div class="step-content">
+                <div class="step-time">10 דקות</div>
+                <div>צור "ספריית פרומפטים" ראשונית עם 5 התבניות הכי שימושיות לך</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast">✅ הועתק ללוח!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
